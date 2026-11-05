@@ -12,6 +12,7 @@ vim.opt.rtp:prepend(lazypath)
 require("core.options")
 require("core.keymaps")
 require("core.autocmds")
+require("utils.unicode_cleaner")
 
 -- load remote plugins via lazy.nvim
 require("plugins")
