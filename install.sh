@@ -83,6 +83,38 @@ else
     info "No nvim-*.appimage found in $HOME. Skipping Neovim binary setup."
 fi
 
+# ----------- Tree-sitter CLI Setup ----------
+info "Checking for tree-sitter CLI..."
+if command -v tree-sitter >/dev/null 2>&1; then
+    success "tree-sitter CLI already installed ($(tree-sitter --version 2>/dev/null || echo 'found'))"
+else
+    if [ "$PLATFORM" = "mac" ] && command -v brew >/dev/null 2>&1; then
+        info "Installing tree-sitter via Homebrew..."
+        brew install tree-sitter && success "Installed tree-sitter CLI"
+    elif [ "$PLATFORM" = "linux" ]; then
+        if command -v apt-get >/dev/null 2>&1; then
+            info "Installing tree-sitter-cli via apt..."
+            sudo apt-get update && sudo apt-get install -y tree-sitter-cli && success "Installed tree-sitter CLI"
+        elif command -v pacman >/dev/null 2>&1; then
+            info "Installing tree-sitter-cli via pacman..."
+            sudo pacman -S --noconfirm tree-sitter-cli && success "Installed tree-sitter CLI"
+        elif command -v dnf >/dev/null 2>&1; then
+            info "Installing tree-sitter-cli via dnf..."
+            sudo dnf install -y tree-sitter-cli && success "Installed tree-sitter CLI"
+        elif command -v npm >/dev/null 2>&1; then
+            info "Installing tree-sitter-cli via npm..."
+            npm install -g tree-sitter-cli && success "Installed tree-sitter CLI"
+        elif command -v cargo >/dev/null 2>&1; then
+            info "Installing tree-sitter-cli via cargo..."
+            cargo install tree-sitter-cli && success "Installed tree-sitter CLI"
+        else
+            info "No supported package manager found. Please install tree-sitter-cli manually."
+        fi
+    else
+        info "Unsupported platform or missing package manager. Please install tree-sitter-cli manually."
+    fi
+fi
+
 # ----------- Pandoc Setup ----------
 info "Configuring Pandoc at $PANDOC_DATA_DIR"
 # Link the whole directory to maintain /templates, /filters, and /defaults structure
