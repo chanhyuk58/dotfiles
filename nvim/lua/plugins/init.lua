@@ -3,16 +3,8 @@ require("lazy").setup({
     "romus204/tree-sitter-manager.nvim",
     dependencies = {},
     config = function()
-      require("tree-sitter-manager").setup({
-        -- ensure_installed = {},
-        -- border = nil,
-        auto_install = true,
-        highlight = true,
-        -- languages = {}, -- override or add new parser sources
-        -- parser_dir = vim.fn.stdpath("data") .. "/site/parser",
-        -- query_dir = vim.fn.stdpath("data") .. "/site/queries",
-      })
-    end
+      require("tree-sitter-manager").setup()
+    end,
   },
   { "L3MON4D3/LuaSnip", lazy = false, config = function() require("plugins.luasnip") end },
   { "lewis6991/gitsigns.nvim", lazy = false },
