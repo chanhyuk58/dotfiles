@@ -3,11 +3,8 @@ require("lazy").setup({
     "romus204/tree-sitter-manager.nvim",
     dependencies = {},
     config = function()
-<<<<<<< HEAD
       require("tree-sitter-manager").setup()
     end,
-=======
->>>>>>> e6e3a9c98fe7ec2312849ffa16431652339f411a
   },
   { "L3MON4D3/LuaSnip", lazy = false, config = function() require("plugins.luasnip") end },
   { "lewis6991/gitsigns.nvim", lazy = false },

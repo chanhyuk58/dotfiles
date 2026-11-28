@@ -41,12 +41,3 @@ fi
 
 # --- LOAD SHARED CONFIG ---
 [[ -f ~/.shell_common ]] && source ~/.shell_common
-
-
-
-# Added by Antigravity CLI installer
-<<<<<<< HEAD
-export PATH="/Users/chanhyuk/.local/bin:$PATH"
-=======
-export PATH="/home/ubuntu/.local/bin:$PATH"
->>>>>>> d505199c54ff1dfff68ca83c5c035639c40ac3d4
