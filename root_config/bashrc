@@ -12,3 +12,7 @@ shopt -s histappend
 
 # Load Shared Config
 [[ -f ~/.shell_common ]] && source ~/.shell_common
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/chanhyuk/.local/bin:$PATH"
